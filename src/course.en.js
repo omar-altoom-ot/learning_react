@@ -248,8 +248,8 @@ const lessons = [
 ]
 const codeText = {
   "أهلًا بالطبيب": "Welcome, doctor",
-  "د. نور": "Dr. Noor",
-  "نور": "Noor",
+  "د. صبحي": "Dr. Sobhi",
+  "صبحي": "Sobhi",
   "بحث": "Search",
   "إلغاء الموعد": "Cancel appointment",
   "أدخل الاسم": "Enter a name",

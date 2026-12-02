@@ -28,9 +28,9 @@ function Board() {
 }
 export default function App() { return <Provider store={store}><Board/></Provider> }`
 const examples=[
- component("  const name = 'Noor'\n  return <article><h2>Hello, {name}!</h2><p>My first React profile.</p></article>"),
+ component("  const name = 'Sobhi'\n  return <article><h2>Hello, {name}!</h2><p>My first React profile.</p></article>"),
  component("  const topics = ['JSX','Elements','Fragments']\n  return <><h2>{topics.length} topics</h2><ul>{topics.map(t => <li key={t}>{t}</li>)}</ul></>"),
- "function Card({name,role}) { return <p><b>{name}</b> · {role}</p> }\n"+component("  return <><Card name='Noor' role='Designer'/><Card name='Omar' role='Developer'/></>"),
+ "function Card({name,role}) { return <p><b>{name}</b> · {role}</p> }\n"+component("  return <><Card name='Sobhi' role='Designer'/><Card name='Omar' role='Developer'/></>"),
  counter,
  `import {useState,useEffect} from 'react'
 export default function App() {
