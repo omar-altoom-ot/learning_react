@@ -11,7 +11,7 @@ const projects=['أنشئ واجهة استقبال عيادة بمكوّنات 
 const nums = n=>String(n).padStart(2,'0')
 const lessonLink=(i,j=0)=>'#lesson/'+i+'/'+j
 function App(){
- const [language,setLanguage]=useState(()=>{try{return localStorage.getItem('masar-language')==='en'?'en':'ar'}catch{return 'ar'}})
+ const [language,setLanguage]=useState(()=>{try{return localStorage.getItem('masar-language')==='ar'?'ar':'en'}catch{return 'en'}})
  const english=language==='en'
  const modules=english?englishModules:arabicModules
  const t=text=>english?translations[text]:text
