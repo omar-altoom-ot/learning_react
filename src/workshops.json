@@ -1,0 +1,572 @@
+[
+  {
+    "project": [
+      "بطاقة تعريف من Header وProfileImage وBio وHelloButton: اسم وصورة وفقرة وزر Say Hello. اختبر ظهور العناصر الأربعة.",
+      "Build a profile card from Header, ProfileImage, Bio and HelloButton. Check the name, image, biography and Say Hello button."
+    ],
+    "topics": [
+      [
+        "React",
+        "صف الواجهة بدلالة البيانات. عند تغيير الاسم تعيد React حساب ما يجب عرضه.",
+        "Describe the UI from data. Changing the name changes the rendered greeting.",
+        "اكتب فقرة تشرح React ثم اعرض ترحيبًا باسم متغيّر.",
+        "Explain React in a paragraph, then render a greeting from a variable.",
+        "تغيير الاسم في مكان واحد يغيّر الترحيب.",
+        "Editing one variable changes the greeting.",
+        "const greeting = <h1>Hello {name}</h1>"
+      ],
+      [
+        "لماذا React؟ / Why React?",
+        "اجمع التصميم المتكرر في مكوّن. كل نسخة تستقبل بياناتها بينما تتشارك النسخ الهيكل نفسه.",
+        "Extract repeated markup into a component. Instances share structure while receiving separate data.",
+        "اعرض بطاقتين وغيّر عنوانهما من داخل تعريف البطاقة.",
+        "Render two cards and change the heading style inside the card definition.",
+        "ينعكس تعديل التصميم على البطاقتين.",
+        "Both cards reflect the design change.",
+        "<Card name=\"Sara\" />"
+      ],
+      [
+        "SPA",
+        "يعدّل التنقل الداخلي الجزء المعروض ويحفظ مستند الصفحة. قد يطلب المتصفح بيانات أو ملفات إضافية.",
+        "Internal navigation changes the view while retaining the document. Data or other resources may still load.",
+        "تتبّع تبويب Network أثناء الانتقال بين درسين ثم أثناء التحديث.",
+        "Watch Network while moving between lessons and again when refreshing.",
+        "التحديث يطلب Document جديدًا، والتنقل بين الدرسين يحتفظ بالمستند.",
+        "Refresh requests a document; lesson navigation retains it.",
+        "location.hash = '#lesson/0/1'"
+      ],
+      [
+        "Components",
+        "ركّب الواجهة من قطع مستقلة. يمكن لمكوّن البطاقة أن يحتوي مكوّنًا للصورة وآخر للاسم.",
+        "Compose independent pieces. A profile card can contain separate image and name components.",
+        "قسّم بطاقة تعريف إلى شجرة وارسم علاقة الأب بالأبناء.",
+        "Split a profile card into a tree and sketch its parent-child relationships.",
+        "تستطيع تبديل الصورة دون تعديل مكوّن العنوان.",
+        "Replacing the image leaves the heading component intact.",
+        "function Profile() { return <><Header /><Bio /></> }"
+      ],
+      [
+        "Vite",
+        "يشغّل npm run dev خادم تطوير يحدّث العرض عند الحفظ. استخدم الرابط الذي يطبعه الطرفي.",
+        "The development server updates the view on save. Open the address printed in the terminal.",
+        "أنشئ المشروع وثبّت الحزم وشغّله ثم عدّل App.jsx.",
+        "Scaffold the project, install packages, run it and edit App.jsx.",
+        "يظهر عنوانك الجديد بعد الحفظ.",
+        "Your new heading appears on save.",
+        "npm create vite@latest my-first-react-app -- --template react↵cd my-first-react-app↵npm install↵npm run dev"
+      ]
+    ]
+  },
+  {
+    "project": [
+      "أنشئ MyIntro.jsx باسمك واقتباس من متغيّر وصورة لها alt وزر داخل حاوية.",
+      "Build MyIntro.jsx with your name, a quote from a variable, an image with alt text and a nested button."
+    ],
+    "topics": [
+      [
+        "JSX وBabel / JSX and Babel",
+        "يحوّل المترجم JSX إلى استدعاءات تنشئ عناصر React. الأقواس المعقوفة تحسب تعبيرًا داخل الوسم.",
+        "The compiler translates JSX into calls that create React elements. Braces evaluate expressions inside markup.",
+        "أنشئ Greeting.jsx بعنوان وفقرة واسم من متغيّر، ثم اكتب العنوان بـ createElement.",
+        "Build Greeting.jsx with a heading, paragraph and name variable. Recreate the heading with createElement.",
+        "النسختان تعرضان النص نفسه.",
+        "Both versions display the same text.",
+        "const title = React.createElement('h1', null, name)"
+      ],
+      [
+        "الخصائص / Attributes",
+        "تستقبل الخصائص قيم JavaScript، ويأخذ style كائنًا بأسماء camelCase.",
+        "Attributes accept JavaScript values. The style prop takes an object with camelCase keys.",
+        "اعرض صورة بوصف متغيّر وحواف دائرية.",
+        "Render an image with dynamic alt text and rounded corners.",
+        "يتغير الوصف في Elements عند تعديل المتغيّر.",
+        "Editing the variable updates the alt attribute in Elements.",
+        "<img src={url} alt={description} style={{borderRadius: 12}} />"
+      ],
+      [
+        "التداخل / Nesting",
+        "يجمع Fragment أشقاء دون إضافة عنصر إلى DOM.",
+        "A fragment groups siblings without adding a DOM node.",
+        "ضع عنوانًا وزرًا في Fragment وافحص الشجرة.",
+        "Group a heading and button in a fragment and inspect the tree.",
+        "العنوان والزر شقيقان دون حاوية إضافية.",
+        "The heading and button are siblings with no extra wrapper.",
+        "<><h1>Hello</h1><button>Start</button></>"
+      ],
+      [
+        "ReactDOM",
+        "يربط الجذر عنصر HTML بشجرة المكوّنات. طابق المعرّف بين الملفين.",
+        "A root attaches the component tree to an HTML element. Match its ID in both files.",
+        "استورد Welcome في main.jsx واعرضه مكان App.",
+        "Import Welcome in main.jsx and render it in place of App.",
+        "تظهر رسالة Welcome داخل root.",
+        "The greeting appears inside root.",
+        "createRoot(document.getElementById('root')).render(<Welcome />)"
+      ],
+      [
+        "Virtual DOM",
+        "تقارن React وصف الواجهة الجديد بالسابق ثم تحدّث DOM. التصيير وحده لا يعني استبدال كل عقدة.",
+        "React compares successive descriptions before committing DOM changes. Rendering need not replace every node.",
+        "حدّث عدادًا بجانب حقل نصّي بعد الكتابة فيه.",
+        "Type into an uncontrolled field and update a sibling counter.",
+        "يتغير الرقم ويظل النص المدخل موجودًا.",
+        "The number changes and the typed text remains.",
+        "<><Counter /><input defaultValue=\"\" /></>"
+      ]
+    ]
+  },
+  {
+    "project": [
+      "ابنِ صفحة فريق بعنوان TeamHeader وبطاقات MemberCard. مرّر الاسم والدور والصورة لثلاثة أعضاء.",
+      "Build a team page with TeamHeader and reusable MemberCard instances. Pass name, role and avatar for three members."
+    ],
+    "topics": [
+      [
+        "الدوال والأصناف / Functions and classes",
+        "تعيد الدالة JSX مباشرة. يستدعي React الدالة render في الصنف الذي يرث Component.",
+        "A function returns JSX directly. React calls render on a class extending Component.",
+        "اكتب ترحيبًا بالطريقتين وقارن قراءة الخصائص في كل نسخة.",
+        "Write a greeting both ways and compare how each reads props.",
+        "تعرض النسختان نفس الاسم.",
+        "Both versions display the same name.",
+        "class Greeting extends React.Component { render() { return <p>{this.props.name}</p> } }"
+      ],
+      [
+        "دورة الحياة / Lifecycle",
+        "ابدأ الاشتراك بعد التركيب وحدّثه عندما تتغير مدخلاته وأوقفه قبل الإزالة.",
+        "Start a subscription after mounting, update it when inputs change and stop it before unmounting.",
+        "سجّل mount وupdate وunmount ثم عدّل خاصية وأخفِ المكوّن.",
+        "Log mount, update and unmount, change a prop and hide the component.",
+        "تلاحظ مرحلة التحديث عند تغيير الخاصية والتنظيف عند الإخفاء.",
+        "A prop change triggers an update; hiding the component triggers cleanup.",
+        "componentWillUnmount() { clearInterval(this.timer) }"
+      ],
+      [
+        "Props",
+        "يرسل الأب القيم إلى الابن. تستطيع تغيير بيانات كل نسخة من مكان الاستدعاء.",
+        "The parent supplies values to the child. Each call can provide different data.",
+        "استعمل نفس UserCard لعرض Omar كمدير وZain كمحرر.",
+        "Render Omar as Admin and Zain as Editor with the same UserCard.",
+        "تظهر بطاقتان بدورين مختلفين.",
+        "Two cards show different roles.",
+        "<UserCard name=\"Zain\" role=\"Editor\" />"
+      ],
+      [
+        "Composition",
+        "يجمع الأب الأبناء داخل تخطيط واحد. children يسمح بتغيير محتوى الحاوية.",
+        "A parent combines children in one layout. The children prop makes container content interchangeable.",
+        "ضع TeamHeader وقائمة MemberCard داخل Panel.",
+        "Place TeamHeader and a list of MemberCard components inside Panel.",
+        "إضافة عضو جديد لا تتطلب تعديل Panel.",
+        "Adding a member requires no change to Panel.",
+        "function Panel({children}) { return <section>{children}</section> }"
+      ]
+    ]
+  },
+  {
+    "project": [
+      "اختر عدادًا مع تصفير، أو مبدّل سمة، أو نموذج معاينة حية. اختبر تسلسلين من التغييرات واحفظ لقطة للنتيجة.",
+      "Build a resettable counter, theme toggle or live-preview form. Test two sequences of changes and capture the result."
+    ],
+    "topics": [
+      [
+        "State vs props",
+        "تملك الحالة الذاكرة المحلية. يقرأ الابن الخصائص ويطلب التعديل باستدعاء دالة يرسلها الأب.",
+        "State holds local memory. A child reads props and asks for changes through a parent callback.",
+        "اجعل الأب يحتفظ بالعدد والابن يعرضه فقط.",
+        "Keep the count in the parent and display it in the child.",
+        "يظهر الرقم الجديد في الابن بعد تحديث الأب.",
+        "Updating the parent updates the child’s displayed value.",
+        "<CountLabel count={count} />"
+      ],
+      [
+        "Class state",
+        "هيّئ this.state ثم استخدم setState. صيغة الدالة تستقبل الحالة السابقة لكل تحديث.",
+        "Initialize this.state and update it with setState. Its functional form receives the previous state.",
+        "ابنِ عداد صنف يبدأ من صفر وأضف زيادتين متتاليتين.",
+        "Build a class counter starting at zero and queue two increments.",
+        "يعرض 2 بعد التحديثين.",
+        "It shows 2 after both updates.",
+        "state = { count: 0 };↵increment = () => this.setState(s => ({ count: s.count + 1 }));"
+      ],
+      [
+        "Functional state",
+        "تحتفظ useState بالقيمة بين التصييرات وتعيد دالة تطلب التحديث.",
+        "useState retains a value between renders and returns its update function.",
+        "حوّل عداد الصنف لدالة وأضف نقصانًا وتصفيرًا.",
+        "Convert the class counter to a function and add decrement and reset.",
+        "بعد زيادتين ونقصان وتصفير يظهر صفر.",
+        "Two increments, one decrement and a reset leave zero.",
+        "const [count, setCount] = useState(0)"
+      ]
+    ]
+  },
+  {
+    "project": [
+      "ابنِ مدونة بحقول عنوان ونص، وخطاف useFetchPosts مع Axios، وتركيز بـ useRef، وبحث بـ useMemo، ومعالج بـ useCallback وسمة عبر Context. جرّب Tailwind للتنسيق.",
+      "Build a blog with title and body fields, useFetchPosts with Axios, input focus, memoized search, a stable callback and a context theme. Try Tailwind for styling."
+    ],
+    "topics": [
+      [
+        "useState",
+        "يحفظ الخطاف قيمة لكل نسخة من المكوّن.",
+        "The Hook stores a separate value per component instance.",
+        "اصنع عدادين بزر زيادة ونقصان لكل واحد.",
+        "Build two counters with increment and decrement buttons.",
+        "تغيير الأول لا يغيّر الثاني.",
+        "Changing the first leaves the second unchanged.",
+        "setCount(c => c + 1)"
+      ],
+      [
+        "useEffect",
+        "زامن عنوان التبويب مع العدد بوضع count ضمن التبعيات.",
+        "Synchronize the tab title with the count by including it in the dependencies.",
+        "اعرض عدد النقرات في عنوان التبويب.",
+        "Display the click count in the tab title.",
+        "بعد ثلاث نقرات يظهر العدد 3 في العنوان.",
+        "After three clicks the title shows 3.",
+        "useEffect(() => { document.title = 'Clicks: ' + count }, [count])"
+      ],
+      [
+        "useRef",
+        "يحفظ المرجع عقدة الحقل بعد التركيب ويتيح استدعاء focus عليها.",
+        "A ref holds the mounted input node and gives access to focus().",
+        "اربط المرجع بحقل وأضف زر تركيز.",
+        "Attach the ref to an input and add a focus button.",
+        "تصل الكتابة للحقل فور الضغط.",
+        "Typing reaches the input immediately after the click.",
+        "<button onClick={() => field.current.focus()}>Focus</button>"
+      ],
+      [
+        "useMemo",
+        "تحتفظ React بنتيجة الحساب بين التصييرات ما دامت تبعياته ثابتة.",
+        "React caches the computed result between renders while dependencies stay equal.",
+        "احسب factorial لعدد صغير وسجّل مرات الحساب ثم بدّل السمة.",
+        "Memoize a small factorial, log calculations and toggle an unrelated theme.",
+        "تبديل السمة لا يعيد الحساب عند ثبات n.",
+        "A theme change reuses the result while n stays the same.",
+        "const result = useMemo(() => factorial(n), [n])"
+      ],
+      [
+        "useCallback",
+        "ثبات مرجع الدالة يساعد ابنًا مغلفًا بـ memo على تخطي تصيير غير ضروري عندما تثبت بقية خصائصه.",
+        "A stable function reference helps a memoized child skip renders when its other props stay equal.",
+        "مرّر معالجًا إلى ابن memo وقارن سجلات التصيير عند تغيير حقل مستقل.",
+        "Pass a callback to a memoized child and compare render logs while editing an unrelated field.",
+        "لا يتكرر تصيير الابن بسبب تغير هوية المعالج.",
+        "The child skips renders caused only by a changing callback identity.",
+        "const select = useCallback(id => setSelected(id), [])"
+      ],
+      [
+        "useContext",
+        "يوزّع Provider قيمة على الشجرة ويقرأ المستهلك أقرب قيمة مطابقة.",
+        "A provider supplies a value down the tree; consumers read the nearest matching one.",
+        "طبّق سمة مشتركة في الترويسة والمقال.",
+        "Share a theme between a header and an article.",
+        "ضغطة واحدة تغيّر مظهر الاثنين.",
+        "One click switches both views.",
+        "const theme = useContext(ThemeContext)"
+      ],
+      [
+        "Custom Hooks",
+        "اجمع حالة التحميل والبيانات والخطأ في خطاف يعيدها لواجهة العرض.",
+        "Group loading, data and error state in a Hook and expose them to the view.",
+        "استخرج جلب المقالات في useFetchPosts واستخدمه في قائمة.",
+        "Extract fetching into useFetchPosts and use it in a list.",
+        "تعرض القائمة نتيجة الطلب دون كتابة الطلب داخلها.",
+        "The list displays results without implementing the request itself.",
+        "const { posts, loading, error } = useFetchPosts()"
+      ],
+      [
+        "Axios CRUD",
+        "تقرأ GET البيانات وترسل POST سجلًا جديدًا، وتستبدل PUT سجلًا وتحذفه DELETE. عالج رفض الوعد في catch.",
+        "GET reads records, POST creates one, PUT replaces it and DELETE removes it. Handle rejected promises in catch.",
+        "جرّب العمليات على API تجريبي ثم اختبر طلبًا فاشلًا.",
+        "Exercise all four operations on a test API and try a failed request.",
+        "ترى الطريقة الصحيحة في Network ورسالة عند الفشل.",
+        "Network shows the expected methods and failure produces a message.",
+        "await axios.put('/api/posts/' + id, { title, body })"
+      ],
+      [
+        "Rest & spread",
+        "تجمع rest القيم الباقية بينما تنسخ spread القيم عند إنشاء مجموعة جديدة.",
+        "Rest collects remaining values; spread expands values into a new collection.",
+        "افصل id من مقال وانسخ الحقول مع عنوان جديد.",
+        "Extract a post ID and copy the remaining fields with a new title.",
+        "يبقى العنوان الأصلي دون تغيير.",
+        "The original title stays unchanged.",
+        "const {id, ...fields} = post;↵const updated = {...fields, title: 'New'};"
+      ],
+      [
+        "Tailwind CSS",
+        "تجمع فئات التنسيق على العنصر لتحديد المسافة والحدود والخط.",
+        "Combine utility classes on an element to control spacing, borders and typography.",
+        "في مشروع مضبوط لـ Tailwind، نسّق بطاقة المقال باستخدام ثلاث فئات.",
+        "In a Tailwind-enabled project, style a post card using three utilities.",
+        "تظهر مساحة داخلية وحدود وحواف دائرية.",
+        "The card has padding, a border and rounded corners.",
+        "<article className=\"p-4 border rounded-lg\">{title}</article>"
+      ]
+    ]
+  },
+  {
+    "project": [
+      "ابنِ نموذج ملاحظات بالاسم والرسالة وتقييم من 1 إلى 5. امنع الإرسال الناقص وأظهر رسالة نجاح عند اكتماله.",
+      "Build a feedback form with name, message and a 1–5 rating. Block incomplete submissions and confirm valid submissions."
+    ],
+    "topics": [
+      [
+        "الأحداث / Events",
+        "تستقبل onClick دالة، وonChange يقرأ القيمة، وonSubmit يجمع الإرسال من الزر ولوحة المفاتيح.",
+        "onClick receives a function, onChange reads edits and onSubmit handles submission from a button or keyboard.",
+        "سجّل الكتابة والنقر والإرسال من Enter.",
+        "Log typing, a click and submission with Enter.",
+        "يؤدي Enter إلى نفس معالج الإرسال دون تحديث الصفحة.",
+        "Enter uses the same submit handler without a reload.",
+        "<form onSubmit={e => { e.preventDefault(); submit() }}>"
+      ],
+      [
+        "Controlled inputs",
+        "ترتبط قيمة الحقل بحالة React وتنعكس كل ضغطة على المعاينة.",
+        "The field reads React state and each keystroke updates the preview.",
+        "اعرض معاينة مباشرة لرسالة الملاحظات.",
+        "Display a live preview of the feedback message.",
+        "حذف آخر حرف يحذفه أيضًا من المعاينة.",
+        "Deleting the last character updates the preview too.",
+        "<textarea value={message} onChange={e => setMessage(e.target.value)} />"
+      ],
+      [
+        "Uncontrolled inputs",
+        "تظل القيمة داخل DOM حتى يقرأها المعالج من المرجع.",
+        "The DOM owns the current value until a handler reads it through a ref.",
+        "اقرأ الاسم من ref عند الإرسال.",
+        "Read the name through a ref on submit.",
+        "يظهر آخر نص كتبته حتى دون حالة للاسم.",
+        "Submission shows the latest text without name state.",
+        "const name = nameRef.current.value.trim()"
+      ],
+      [
+        "التحقق / Validation",
+        "تحقق من المطلوب والبريد وطول كلمة المرور وأظهر الخطأ قرب الحقل. أعد الفحص بعد التصحيح.",
+        "Check required fields, email format and password length. Show each error beside its field and validate again after edits.",
+        "ابنِ نموذج تسجيل تجريبي باسم وبريد وكلمة مرور لا تقل عن ستة أحرف.",
+        "Build a practice signup form with a required name, valid email and at least six password characters.",
+        "يفشل الإدخال الناقص وتختفي الأخطاء بعد التصحيح.",
+        "Incomplete entries fail and corrected entries clear the errors.",
+        "<input type=\"email\" required />↵<input type=\"password\" minLength={6} required />"
+      ]
+    ]
+  },
+  {
+    "project": [
+      "ابنِ Home وAbout وUserProfile وDashboard. اختبر الرجوع ومعرّفين مختلفين وStats وSettings داخل نفس التخطيط.",
+      "Build Home, About, UserProfile and Dashboard. Test Back, two different user IDs, and Stats and Settings inside the shared layout."
+    ],
+    "topics": [
+      [
+        "BrowserRouter",
+        "يربط الموجّه سجل المتصفح بالواجهة. لفّ التطبيق مرة واحدة بعد تثبيت الحزمة.",
+        "The router connects browser history to the UI. Install the package and wrap the app once.",
+        "ثبّت الحزمة واستورد BrowserRouter ولفّ App به.",
+        "Install the package, import BrowserRouter and wrap App.",
+        "تعمل عناصر التنقل داخل سياق الموجّه.",
+        "Navigation components can access the router context.",
+        "npm install react-router-dom"
+      ],
+      [
+        "Routes & Route",
+        "يربط كل Route نمط عنوان بالعنصر الذي يعرضه.",
+        "Each Route maps a path pattern to a rendered element.",
+        "عرّف / و/about واربطهما بمكوّنين مختلفين.",
+        "Define / and /about and map them to separate components.",
+        "يظهر محتوى مختلف عند فتح كل مسار.",
+        "Each path displays its own view.",
+        "<Routes><Route path=\"/\" element={<Home />} /><Route path=\"/about\" element={<About />} /></Routes>"
+      ],
+      [
+        "Link",
+        "يحدّث Link عنوان المتصفح ضمن التطبيق ويحافظ على التنقل عبر زر الرجوع.",
+        "Link updates the browser URL within the app and preserves Back navigation.",
+        "أضف شريط تنقل وافحص طلبات Document.",
+        "Add a navigation bar and inspect Document requests.",
+        "يعمل الرجوع دون طلب مستند جديد عند كل نقرة.",
+        "Back works without fetching a document on each click.",
+        "<Link to=\"/about\">About</Link>"
+      ],
+      [
+        "useParams",
+        "تصل أجزاء العنوان المتغيرة كنصوص يمكن قراءتها داخل المكوّن.",
+        "Dynamic URL segments reach the component as strings.",
+        "اعرض المعرّف داخل /user/:id واختبر 5 ثم 20.",
+        "Display the ID inside /user/:id and test 5 then 20.",
+        "يستخدم المساران نفس المكوّن ويعرضان رقمين مختلفين.",
+        "Both paths use one component and show different IDs.",
+        "const {id} = useParams()"
+      ],
+      [
+        "Outlet",
+        "يحتفظ المسار الأب بتخطيطه ويعرض الابن المطابق داخل Outlet.",
+        "The parent keeps its layout and renders the matching child inside Outlet.",
+        "عرّف stats وsettings كأبناء لـ dashboard.",
+        "Define stats and settings as children of dashboard.",
+        "يبقى عنوان Dashboard أثناء تبديل المحتوى.",
+        "The dashboard heading stays while child content switches.",
+        "function Dashboard() { return <><h2>Dashboard</h2><Outlet /></> }"
+      ]
+    ]
+  },
+  {
+    "project": [
+      "اجلب https://fakestoreapi.com/products واعرض الاسم والسعر في بطاقات. زر التفاصيل يكشف الوصف والصورة. أضف تحميلًا وخطأ، وفلتر فئة اختياريًا.",
+      "Fetch https://fakestoreapi.com/products. Show title and price in cards, reveal description and image on demand, handle loading and errors, and optionally filter by category."
+    ],
+    "topics": [
+      [
+        "Fetch",
+        "لا يرفض fetch الوعد تلقائيًا لخطأ HTTP. افحص ok قبل استخراج JSON.",
+        "Fetch does not automatically reject HTTP error statuses. Check ok before parsing JSON.",
+        "اجلب المنتجات وحوّلها إلى بطاقات بمفاتيح ثابتة.",
+        "Fetch products and map them to cards with stable keys.",
+        "تطابق العناوين بيانات الاستجابة.",
+        "Card titles match the response.",
+        "const r = await fetch(url);↵if (!r.ok) throw Error('HTTP ' + r.status);↵const products = await r.json();"
+      ],
+      [
+        "Axios",
+        "تصل بيانات JSON المحوّلة في data. يمكن استخدام await أو then مع الوعد نفسه.",
+        "Parsed JSON is available on data. Use await or then with the returned promise.",
+        "استبدل fetch بـ Axios واترك مكوّن البطاقة نفسه.",
+        "Swap fetch for Axios while keeping the card component.",
+        "تعرض البطاقات نفس القيم.",
+        "Cards display the same values.",
+        "const {data} = await axios.get(url)"
+      ],
+      [
+        "التحميل والخطأ / Loading and errors",
+        "افصل انتظار الشبكة عن الفشل وعن نجاح يعيد قائمة فارغة.",
+        "Distinguish a pending request from failure and a successful empty list.",
+        "أبطئ الشبكة ثم اختبر Offline وإعادة المحاولة.",
+        "Throttle the network, then test offline mode and retry.",
+        "يظهر مؤشر ثم بطاقات، أو رسالة خطأ قابلة لإعادة المحاولة.",
+        "A loading indicator gives way to cards or a retryable error.",
+        "if (loading) return <p>Loading products…</p>"
+      ],
+      [
+        "useEffect للطلبات / Fetch effects",
+        "جدول الطلب عند التركيب أو تغيّر العنوان، وتجاهل الاستجابات التي انتهت صلاحيتها عند التنظيف.",
+        "Schedule a request on mount or URL change and ignore stale responses during cleanup.",
+        "غيّر الفئة سريعًا واختبر وصول الطلب الأقدم أخيرًا.",
+        "Switch categories quickly and simulate the older request finishing last.",
+        "تبقى الفئة الأخيرة معروضة.",
+        "The latest category remains visible.",
+        "useEffect(() => { let active = true; load(url).then(rows => { if (active) setRows(rows) }).catch(reportError); return () => { active = false } }, [url])"
+      ]
+    ]
+  },
+  {
+    "project": [
+      "ابنِ مركز إشعارات كلاسيكيًا بأحداث ADD_NOTIFICATION وREMOVE_NOTIFICATION ومصفوفة كائنات id وtype وmessage. أضف نجاحًا وخطأ ومعلومة واحذف إشعارًا واحدًا.",
+      "Build a classic notification center with ADD_NOTIFICATION and REMOVE_NOTIFICATION and an array of id, type and message objects. Add success, error and info messages and dismiss one."
+    ],
+    "topics": [
+      [
+        "Store",
+        "تحتفظ شجرة الحالة المشتركة بقائمة واحدة تقرؤها الشاشات المختلفة.",
+        "A shared state tree holds one list that multiple screens can read.",
+        "ارسم الحالة الأولية وأضف مشتركًا يطبع العدد.",
+        "Define initial state and subscribe a logger for its count.",
+        "يتطابق العدد المسجّل مع طول القائمة.",
+        "The logged count matches the list length.",
+        "store.subscribe(() => console.log(store.getState().notifications.length))"
+      ],
+      [
+        "Actions",
+        "يصف type الحدث وتحمل payload بياناته. أنشئ المعرف قبل وصول الحدث للمخفّض.",
+        "The type names an event and the payload carries its data. Generate IDs before the reducer runs.",
+        "أنشئ حدث إضافة يحتوي المعرف والنوع والرسالة.",
+        "Create an add action carrying an ID, kind and message.",
+        "يصف الكائن التغيير دون تعديل القائمة بنفسه.",
+        "The object describes the change without mutating the list.",
+        "const event = {type:'ADD_NOTIFICATION', payload:{id:1,type:'info',message:'Saved'}}"
+      ],
+      [
+        "Reducers",
+        "يستقبل المخفّض الحالة السابقة والحدث ويحسب الحالة التالية دون تغيير القديمة.",
+        "A reducer computes the next state from the old state and an action while preserving the original.",
+        "اكتب فرعي الإضافة والحذف وأعد الحالة نفسها للحدث المجهول.",
+        "Implement add and remove branches and return the current state for unknown actions.",
+        "تبقى المصفوفة الأصلية سليمة بعد الحذف.",
+        "The original array is intact after removal.",
+        "return state.filter(item => item.id !== action.payload)"
+      ],
+      [
+        "التدفق والربط / Data flow and binding",
+        "تقرأ الواجهة عبر selector وترسل dispatch؛ يحسب المخفّض الناتج وتعرضه المكوّنات المشتركة عبر Provider.",
+        "Components select state and dispatch events. The reducer computes the result and subscribed components render it through Provider.",
+        "اربط عدادًا بالمخزن ثم افصل زر الإضافة عن شاشة العرض.",
+        "Connect a counter, then move its increment button outside the display component.",
+        "ضغطة واحدة تزيد العرض ويمكن تتبع الحدث في المخزن.",
+        "One click updates the count and produces a traceable action.",
+        "const count = useSelector(s => s.count);↵const dispatch = useDispatch();"
+      ]
+    ]
+  },
+  {
+    "project": [
+      "أعد بناء مركز الإشعارات بشريحة notifications وأحداث addNotification وremoveNotification. اختبر إشعاري نجاح وخطأ، واحذف أحدهما حسب id.",
+      "Rebuild the notification center as a notifications slice with addNotification and removeNotification actions. Add success and error messages and dismiss one by ID."
+    ],
+    "topics": [
+      [
+        "configureStore & Provider",
+        "سجّل كل مخفّض تحت مفتاح ثابت ثم مرّر المخزن إلى Provider عند نقطة الدخول.",
+        "Register reducers under stable keys, then pass the store to Provider at the entry point.",
+        "سجّل شريحة الإشعارات واقرأ الحالة الأولية.",
+        "Register the notifications slice and inspect its initial state.",
+        "تجد القائمة في state.notifications.",
+        "The array is available as state.notifications.",
+        "const store = configureStore({ reducer: {notifications: notifications.reducer} })"
+      ],
+      [
+        "createSlice",
+        "ينشئ Toolkit أنواع الأحداث ودوالها من أسماء المخفّضات. يتيح Immer تحديث مسودة مع الحفاظ على الحالة السابقة.",
+        "Toolkit generates action types and creators from reducer names. Immer lets you edit a draft while preserving prior state.",
+        "اكتب مخفّضي إضافة وحذف داخل الشريحة.",
+        "Implement add and remove reducers in a slice.",
+        "يزيد طول القائمة ثم ينقص عند الحذف.",
+        "The list grows and then shrinks on removal.",
+        "addNotification(state, action) { state.push(action.payload) }"
+      ],
+      [
+        "useSelector & useDispatch",
+        "اشترك في القائمة وأرسل أحداث الشريحة من أزرار الواجهة.",
+        "Subscribe to the list and dispatch slice actions from UI controls.",
+        "أضف زري نجاح وخطأ وزر حذف لكل عنصر.",
+        "Add success and error buttons plus a dismiss button per row.",
+        "يختفي الإشعار المختار وحده.",
+        "Only the selected notification disappears.",
+        "dispatch(removeNotification(item.id))"
+      ],
+      [
+        "Redux DevTools",
+        "افحص الحدث وpayload والفرق بين حالتي المخزن قبل التنفيذ وبعده.",
+        "Inspect the action, its payload and the difference between the previous and next store states.",
+        "نفّذ إضافة وحذفًا وقارن لقطتي الحالة.",
+        "Add and dismiss a notification and compare state snapshots.",
+        "يُظهر السجل المعرّف نفسه في الإضافة والحذف.",
+        "The trace shows the same ID for addition and removal.",
+        "notifications.actions.removeNotification(1)"
+      ],
+      [
+        "Todo challenge",
+        "طبّق نفس نمط الشريحة على قائمة مهام لها حالة إنجاز خاصة بكل عنصر.",
+        "Apply the slice pattern to a todo list with an independent completion flag per item.",
+        "أنشئ مهمتين، بدّل حالة الثانية واحذف الأولى.",
+        "Create two tasks, toggle the second and remove the first.",
+        "تبقى المهمة الثانية مكتملة.",
+        "The second task remains completed.",
+        "const todo = {id: 2, text: 'Read', completed: false}"
+      ]
+    ]
+  }
+]
