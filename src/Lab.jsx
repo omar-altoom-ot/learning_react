@@ -1,3 +1,4 @@
+import CodeEditor from './CodeEditor'
 import {concepts} from './concept-figures'
 import {useState} from 'react'
 import {transform} from 'sucrase'
@@ -26,10 +27,11 @@ export default function Lab({unit,english,topic}){
  function add(){const file=name.trim().replace(/\.jsx$/,'')+'.jsx'
  if(!/^[A-Za-z][\w-]*\.jsx$/.test(file)||Object.hasOwn(files,file)){setError(tr('اختر اسم ملف جديدًا مثل Card','Choose a new file name such as Card'));return}
  setFiles({...files,[file]:'export default function Component() {\n  return <p>Hello!</p>\n}'});select(file);setName('');setError('')}
- return <section className="lab"><h2>{tr('مختبر React','React playground')}</h2><p>{tr('عدّل مثال الوحدة ثم شغّله. لإضافة مكوّن، أنشئ ملفًا واستورده مثل','Edit the module example and run it. To add a component, create a file and import it like')} <code dir="ltr">import Card from './Card'</code>.</p><div className="labbar">{Object.keys(files).map(file=><button aria-pressed={active===file} onClick={()=>select(file)} key={file}>{file}</button>)}<input aria-label={tr('اسم الملف','File name')} placeholder="Card.jsx" value={name} onChange={e=>setName(e.target.value)}/><button onClick={add}>{tr('أضف ملفًا','Add file')}</button></div><textarea dir="ltr" spellCheck={false} aria-label={active} value={files[active]} onChange={e=>setFiles({...files,[active]:e.target.value})}/><button onClick={run}>{tr('▶ تشغيل','▶ Run')}</button>{error&&<pre dir="ltr" role="alert">{error}</pre>}{result&&<Frame key={runId(result)} html={result.html} english={english}/>}</section>
+ return <section className="lab"><h2>{tr('مختبر React','React playground')}</h2><p>{tr('عدّل مثال الوحدة ثم شغّله. لإضافة مكوّن، أنشئ ملفًا واستورده مثل','Edit the module example and run it. To add a component, create a file and import it like')} <code dir="ltr">import Card from './Card'</code>.</p><div className="labbar">{Object.keys(files).map(file=><button aria-pressed={active===file} onClick={()=>select(file)} key={file}>{file}</button>)}<input aria-label={tr('اسم الملف','File name')} placeholder="Card.jsx" value={name} onChange={e=>setName(e.target.value)}/><button onClick={add}>{tr('أضف ملفًا','Add file')}</button></div><CodeEditor key={active} name={active} value={files[active]} onChange={value=>setFiles({...files,[active]:value})}/><button onClick={run}>{tr('▶ تشغيل','▶ Run')}</button>{error&&<pre dir="ltr" role="alert">{error}</pre>}{result&&<Frame key={runId(result)} html={result.html} english={english}/>}</section>
 }
 const ids=new WeakMap();let next=0
 function runId(result){if(!ids.has(result))ids.set(result,++next);return ids.get(result)}
 function Frame({html,english}){return <iframe title={english?'React result':'نتيجة تشغيل React'} sandbox="allow-scripts" srcDoc={html}/>}
+
 
 
